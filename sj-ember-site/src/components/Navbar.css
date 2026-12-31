@@ -1,0 +1,116 @@
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: clamp(12px, 1.5vw, 18px) var(--gutter);
+  background: linear-gradient(to bottom, rgba(18, 4, 0, 0.82), rgba(18, 4, 0, 0));
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.nav__logo { width: 34px; height: 34px; flex: none; }
+
+.nav__brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.08;
+}
+.nav__brand-name {
+  font-family: var(--font-display);
+  font-size: clamp(14px, 1.25vw, 17px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+.nav__brand-sub {
+  font-size: 9.5px;
+  letter-spacing: 0.14em;
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.nav__pill {
+  display: none;
+  padding: 5px;
+  border: 1px solid var(--hair);
+  border-radius: 12px;
+  background: rgba(28, 10, 2, 0.45);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.nav__pill ul {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav__pill a {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  color: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.05);
+  transition: background-color 0.3s var(--ease-out), color 0.3s var(--ease-out);
+}
+.nav__pill a:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
+
+.nav__actions { display: flex; align-items: center; gap: 10px; }
+
+.nav__yt-icon { width: 15px; height: 15px; flex: none; }
+
+.nav__burger {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--hair);
+  border-radius: 10px;
+  background: rgba(28, 10, 2, 0.55);
+  backdrop-filter: blur(10px);
+}
+.nav__burger svg { width: 20px; height: 20px; }
+
+.nav__sheet {
+  position: fixed;
+  inset: 68px 12px auto;
+  padding: 18px;
+  border: 1px solid var(--hair);
+  border-radius: 18px;
+  background: rgba(18, 5, 0, 0.96);
+  backdrop-filter: blur(20px);
+}
+.nav__sheet ul { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 2px; }
+.nav__sheet a {
+  display: block;
+  padding: 12px 10px;
+  border-radius: 10px;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.88);
+}
+.nav__sheet a:hover { background: rgba(255, 255, 255, 0.07); }
+.nav__sheet-cta { width: 100%; justify-content: center; padding: 0.85em 1.4em; }
+
+@media (min-width: 940px) {
+  .nav__pill { display: block; }
+  .nav__burger { display: none; }
+}
+
+@media (max-width: 520px) {
+  .nav__yt span { display: none; }
+  .nav__yt { padding: 9px 11px; }
+  .nav__brand-name { font-size: 12.5px; }
+}
